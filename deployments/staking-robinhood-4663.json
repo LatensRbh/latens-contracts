@@ -1,0 +1,25 @@
+{
+  "network": "robinhood-mainnet",
+  "chainId": 4663,
+  "contractName": "LatensStakingRewards",
+  "address": "0xEA3e54770d126c114BE3f092a250c12F7585baf9",
+  "deploymentTxHash": "0x7b0f512dfd3d24111c8edf54b4e6956eb2ff68a13cc95e87521bbe2536b526fd",
+  "blockNumber": 128977856,
+  "deployer": "0x304Ba12941910E932ed92D650A66391f527d2d29",
+  "owner": "0x304Ba12941910E932ed92D650A66391f527d2d29",
+  "rewardsDistributor": "0x463621971e2b6d2f9E9409Db0822D7000edDfdbd",
+  "stakingToken": "0x6C29B040F7D139C93D22F8D6e29B1528e3cA4bF9",
+  "rewardsToken": "0x6C29B040F7D139C93D22F8D6e29B1528e3cA4bF9",
+  "buybackSeedTxHash": "0x0df536d28547d4eb34f7574a70679c7f512e932ff1be450b7332ee00d5bb7326",
+  "compilerVersion": "v0.8.28+commit.7893614a",
+  "evmVersion": "paris",
+  "verification": {
+    "match": "exact_match",
+    "sourcifyMatchId": "60571555",
+    "blockscoutUrl": "https://robinhoodchain.blockscout.com/address/0xEA3e54770d126c114BE3f092a250c12F7585baf9",
+    "robinEtherscanUrl": "https://robin.etherscan.io/address/0xEA3e54770d126c114BE3f092a250c12F7585baf9",
+    "sourcifyRepoUrl": "https://repo.sourcify.dev/4663/0xEA3e54770d126c114BE3f092a250c12F7585baf9"
+  },
+  "explorerUrl": "https://robinhoodchain.blockscout.com/address/0xEA3e54770d126c114BE3f092a250c12F7585baf9",
+  "deployedAt": "2026-12-03T12:22:07.779Z"
+}

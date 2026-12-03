@@ -1,0 +1,30 @@
+{
+  "name": "@latens/contracts",
+  "version": "1.0.0",
+  "description": "Programmable GPU compute escrow and milestone settlement contracts on Robinhood Chain (Chain ID 4663) for $LTNS, USDG, and native ETH.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LatensRbh/latens-contracts.git"
+  },
+  "homepage": "https://latens.trade/roadmap",
+  "keywords": [
+    "latens",
+    "robinhood-chain",
+    "gpu",
+    "compute",
+    "escrow",
+    "ltns",
+    "x402",
+    "solidity"
+  ],
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "test": "node --test tests/escrow.test.mjs",
+    "deploy:robinhood": "node scripts/deploy-and-verify.mjs"
+  },
+  "devDependencies": {
+    "solc": "0.8.28"
+  }
+}

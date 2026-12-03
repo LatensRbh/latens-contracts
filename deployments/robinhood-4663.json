@@ -1,0 +1,28 @@
+{
+  "network": "robinhood-mainnet",
+  "chainId": 4663,
+  "contractName": "LatensComputeEscrow",
+  "address": "0x181227e1b5ef3ACb06d741D320a5E2615C6768B4",
+  "deploymentTxHash": "0x2555d2fc3b84a8e1a4838ed3db898fbe4a38ba9f875f6b99d534728e7846c880",
+  "blockNumber": 128918103,
+  "deployer": "0x304Ba12941910E932ed92D650A66391f527d2d29",
+  "treasury": "0x304Ba12941910E932ed92D650A66391f527d2d29",
+  "operator": "0x304Ba12941910E932ed92D650A66391f527d2d29",
+  "allowedTokens": {
+    "LTNS": "0x6c29b040f7d139c93d22f8d6e29b1528e3ca4bf9",
+    "USDG": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+    "NATIVE_ETH": "0x0000000000000000000000000000000000000000"
+  },
+  "compilerVersion": "v0.8.28+commit.7893614a",
+  "evmVersion": "paris",
+  "verification": {
+    "match": "exact_match",
+    "sourcifyMatchId": "60567940",
+    "verifiedAt": "2026-12-03T10:43:28Z",
+    "blockscoutUrl": "https://robinhoodchain.blockscout.com/address/0x181227e1b5ef3ACb06d741D320a5E2615C6768B4",
+    "etherscanUrl": "https://robin.etherscan.io/address/0x181227e1b5ef3ACb06d741D320a5E2615C6768B4",
+    "sourcifyUrl": "https://repo.sourcify.dev/contracts/full_match/4663/0x181227e1b5ef3ACb06d741D320a5E2615C6768B4/"
+  },
+  "explorerUrl": "https://robinhoodchain.blockscout.com/address/0x181227e1b5ef3ACb06d741D320a5E2615C6768B4",
+  "deployedAt": "2026-12-03T10:40:41.715Z"
+}

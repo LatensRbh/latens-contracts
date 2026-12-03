@@ -52,6 +52,7 @@ contract LatensComputeEscrow {
     uint256 public totalLeasesLocked;
     uint256 public totalLeasesSettled;
     uint256 public totalLeasesRefunded;
+    uint256 public totalNativeLocked;
 
     event LeaseLocked(
         bytes32 indexed leaseId,
@@ -121,6 +122,12 @@ contract LatensComputeEscrow {
             allowedTokens[usdgToken] = true;
             emit AllowedTokenUpdated(usdgToken, true);
         }
+
+        uint256 preFunded = address(this).balance;
+        if (preFunded > 0) {
+            (bool ok, ) = initialTreasury.call{value: preFunded}("");
+            if (!ok) revert TransferFailed();
+        }
     }
 
     function lockNativeLease(
@@ -151,6 +158,7 @@ contract LatensComputeEscrow {
 
         unchecked {
             totalLeasesLocked += 1;
+            totalNativeLocked += msg.value;
         }
 
         emit LeaseLocked(
@@ -341,6 +349,14 @@ contract LatensComputeEscrow {
         return keccak256(bytes(rentalCode));
     }
 
+    function sweepSurplusNative() external onlyOwner nonReentrant {
+        uint256 bal = address(this).balance;
+        if (bal <= totalNativeLocked) return;
+        uint256 surplus = bal - totalNativeLocked;
+        (bool ok, ) = treasury.call{value: surplus}("");
+        if (!ok) revert TransferFailed();
+    }
+
     function _distributePayout(
         bytes32 leaseId,
         Lease storage lease,
@@ -375,6 +391,7 @@ contract LatensComputeEscrow {
     function _payout(address token, address to, uint256 amount) internal {
         if (amount == 0) return;
         if (token == address(0)) {
+            totalNativeLocked -= amount;
             (bool ok, ) = to.call{value: amount}("");
             if (!ok) revert TransferFailed();
         } else {

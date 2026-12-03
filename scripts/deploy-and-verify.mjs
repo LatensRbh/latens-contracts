@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createPublicClient, createWalletClient, defineChain, formatEther, http } from "viem";
-import { privateKeyToAccount } from "viem/accounts";
+import { mnemonicToAccount, privateKeyToAccount } from "viem/accounts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -54,9 +54,29 @@ async function main() {
   }
 
   const keyData = JSON.parse(fs.readFileSync(keyFile, "utf8"));
-  const rawPk = String(keyData.privateKey || "").trim();
-  const pk = rawPk.startsWith("0x") ? rawPk : `0x${rawPk}`;
-  const account = privateKeyToAccount(pk);
+  const candidatePk = String(
+    keyData.privateKey ||
+      keyData.private_key ||
+      keyData.secretKey ||
+      keyData.secret_key ||
+      keyData.pk ||
+      ""
+  ).trim();
+  const candidateMnemonic = String(
+    keyData.mnemonic || keyData.phrase || keyData.seedPhrase || ""
+  ).trim();
+
+  let account;
+  if (/^(0x)?[0-9a-fA-F]{64}$/.test(candidatePk)) {
+    const pk = candidatePk.startsWith("0x") ? candidatePk : `0x${candidatePk}`;
+    account = privateKeyToAccount(pk);
+  } else if (candidateMnemonic.split(/\s+/).length >= 12) {
+    account = mnemonicToAccount(candidateMnemonic);
+  } else {
+    throw new Error(
+      `Unsupported wallet JSON format (fields: ${Object.keys(keyData).join(", ")})`
+    );
+  }
 
   const artifact = JSON.parse(
     fs.readFileSync(path.join(rootDir, "artifacts", "LatensComputeEscrow.json"), "utf8")

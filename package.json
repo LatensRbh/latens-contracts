@@ -1,6 +1,6 @@
 {
   "name": "@latens/contracts",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Programmable GPU compute escrow and milestone settlement contracts on Robinhood Chain (Chain ID 4663) for $LTNS, USDG, and native ETH.",
   "license": "MIT",
   "type": "module",

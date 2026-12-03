@@ -49,6 +49,7 @@ Compiled ABI, bytecode, and Blockscout Standard JSON verification bundles are em
 ## Links
 
 - **Live Platform:** [https://latens.trade](https://latens.trade)
+- **Deployed Escrow (`4663`):** [`0x181227e1b5ef3ACb06d741D320a5E2615C6768B4`](https://robinhoodchain.blockscout.com/address/0x181227e1b5ef3ACb06d741D320a5E2615C6768B4) (Sourcify + Blockscout + Etherscan `exact_match`, block `128918103`)
 - **Roadmap (Phase 03):** [https://latens.trade/roadmap](https://latens.trade/roadmap)
 - **`$LTNS` Token (`4663`):** [`0x6c29b040f7d139c93d22f8d6e29b1528e3ca4bf9`](https://robinhoodchain.blockscout.com/token/0x6c29b040f7d139c93d22f8d6e29b1528e3ca4bf9)
 - **Buy `$LTNS` on Pons:** [https://ponsfamily.com/launchpad/0x6c29b040f7d139c93d22f8d6e29b1528e3ca4bf9](https://ponsfamily.com/launchpad/0x6c29b040f7d139c93d22f8d6e29b1528e3ca4bf9)
